@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Jersey+25&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap");
+*{
+    font-family: "Jersey 25", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.botao-principal{
+    transition: all 0.3s ease-out ;
+    border: 3px solid black;
+}
+
+.botao-principal:hover{
+    background-color: rgb(121, 255, 32);
+}
