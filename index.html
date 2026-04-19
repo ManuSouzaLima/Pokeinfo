@@ -41,15 +41,28 @@
                     </div>
                 </div>
             </section>
-            <section id="sessao-pokemons" class="d-none mt-4" >
+            <section id="sessao-pokemons" class="d-none mt-5" >
                 <div class="d-flex justify-content-center">
                     <h1 class="display-3">Pokemons</h1>
                 </div>
-                <div>
-                    <div class="w-100 d-flex justify-content-center">
-                        <input style="border: 3px solid black;" class="p-2" id="pesquisar-pokemons" type="text" placeholder="Digite aqui o nome do pokemon">
-                        <button class="botao-principal p-2">Pesquisar<img style="width: 2rem;" src="img/search.png"></button>
-                    </div>  
+
+                <div class="d-flex justify-content-center align-items-start">
+                    <div class="d-flex flex-column me-2">
+                        <div class="d-flex">
+                            <input id="pesquisar-pokemons" style="border: 3px solid black;" class="p-2 me-1" type="text"
+                                placeholder="Nome do pokemon">
+                            <button id="botao-pesquisar" class="botao-principal p-2 me-3">
+                                Pesquisar <img style="width: 1.5rem;" src="img/search.png">
+                            </button>
+                        </div>
+                        <span id="erro-pesquisa" class="text-danger d-none"></span>
+                    </div>
+                
+                    <div>
+                        <button style="width: 9rem;" id="botao-ver-todos" class="botao-principal p-2">Ver todos</button>
+                    </div>
+                </div>
+                <div id="lista-pokemon">
                 </div>             
             </section>
         </div>
