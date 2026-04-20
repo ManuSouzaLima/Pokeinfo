@@ -10,10 +10,11 @@ function criarCard(dadosPokemon) {
             <img src="${dadosPokemon.sprites.front_default}" class="card-img-top w-50 mx-auto" alt="${dadosPokemon.name}">
             <div class="card-body text-center">
                 <h1 class="card-title text-capitalize display-6">${dadosPokemon.name}</h1>
-                <p class="card-text fs-4">ID: #${dadosPokemon.id}</p>
-                <span class="badge bg-primary p-2 fs-6">${dadosPokemon.types[0].type.name}</span>
+                <p class="card-text fs-4">ID: #${dadosPokemon.id}</p> 
                 <div class="mt-3">
-                    <button class="botao-principal p-2 w-100">Ver detalhes</button>
+                    <a href="detalhes.html?id=${dadosPokemon.id}" class="botao-principal p-2 w-100 text-center text-decoration-none text-dark">
+                        Ver detalhes
+                    </a>
                 </div>
             </div>
         </div>

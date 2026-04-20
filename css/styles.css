@@ -10,6 +10,7 @@
 .botao-principal{
     transition: all 0.3s ease-out ;
     border: 3px solid black;
+    background-color: white;
 }
 
 .botao-principal:hover{
@@ -21,8 +22,4 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
-}
-
-.background-escuro{
-    background-color: rgb(33, 33, 33);
 }
