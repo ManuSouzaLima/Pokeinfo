@@ -16,10 +16,3 @@
 .botao-principal:hover{
     background-color: rgb(121, 255, 32);
 }
-
-#lista-pokemon{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-}

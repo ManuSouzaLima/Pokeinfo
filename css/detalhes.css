@@ -1,0 +1,65 @@
+#imagem-pokemon {
+    background-image: url("../img/background-pokemon.jpg");
+    background-size: cover;
+    background-position: bottom center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    image-rendering: pixelated;
+}
+
+#imagem-pokemon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("../img/background-pokemon.jpg");
+    background-size: cover;
+    background-position: bottom center;
+    filter: blur(6px);
+    transform: scale(1.05);
+}
+
+
+#imagem-pokemon img {
+    position: relative;
+    z-index: 1;
+    width: 90vh;
+}
+
+#detalhes-pokemon {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#container-pokemon {
+    min-height: 100vh;
+}
+
+.aside-imagem,
+.aside-detalhes {
+    width: 50%;
+    height: 100vh;
+}
+
+@media screen and (max-width: 993px) {
+    #container-pokemon {
+        flex-direction: column;
+    }
+
+    #imagem-pokemon img {
+        width: 50vh;
+    }
+
+    .aside-imagem {
+        width: 100%;
+        height: 50vh;
+        min-height: 300px;
+    }
+
+    .aside-detalhes {
+        width: 100%;
+        height: auto;
+        min-height: 50vh;
+    }
+}

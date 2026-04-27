@@ -6,8 +6,8 @@ const lista_pokemons = document.getElementById("lista-pokemon")
 
 function criarCard(dadosPokemon) {
     const card = `
-        <div class="card h-100" style="width: 25%;"> 
-            <img src="${dadosPokemon.sprites.front_default}" class="card-img-top w-50 mx-auto" alt="${dadosPokemon.name}">
+        <div class="card card-pokemon"> 
+            <img src="${dadosPokemon.sprites.front_default}" class="api-imagem card-img-top w-50 mx-auto p-5" alt="${dadosPokemon.name}">
             <div class="card-body text-center">
                 <h1 class="card-title text-capitalize display-6">${dadosPokemon.name}</h1>
                 <p class="card-text fs-4">ID: #${dadosPokemon.id}</p> 
@@ -24,11 +24,11 @@ function criarCard(dadosPokemon) {
 
 async function selecionarPokemon(id) {
     try {
-        const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
-        const dados = await resposta.json();
-        criarCard(dados);
+        const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
+        const dados = await resposta.json()
+        criarCard(dados)
     } catch (erro) {
-        console.error("Erro ao buscar Pokémon:", erro);
+        console.error("Erro ao buscar Pokémon:", erro)
     }
 }
 
@@ -52,19 +52,19 @@ botao_pesquisar.addEventListener("click", async () => {
     }
 
     try {
-        const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${nome_pokemon.value.toLowerCase()}`);
+        const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${nome_pokemon.value.toLowerCase()}`)
         
         if (!resposta.ok) {
-            mensagem_erro_pesquisa.classList.remove("d-none");
-            mensagem_erro_pesquisa.textContent = "Este pokemon não existe";
-            return;
+            mensagem_erro_pesquisa.classList.remove("d-none")
+            mensagem_erro_pesquisa.textContent = "Este pokemon não existe"
+            return
         }
 
-        mensagem_erro_pesquisa.classList.add("d-none");
-        const dados = await resposta.json();
-        criarCard(dados);
+        mensagem_erro_pesquisa.classList.add("d-none")
+        const dados = await resposta.json()
+        criarCard(dados)
     } catch (erro) {
-        console.error(erro);
+        console.error(erro)
     }
 })
 
@@ -72,15 +72,13 @@ botao_ver_todos.addEventListener("click", async () => {
     lista_pokemons.innerHTML = ""
 
     try {
-        const resposta = await fetch("https://pokeapi.co/api/v2/pokemon?limit=30");
-        const dados = await resposta.json();
+        const resposta = await fetch("https://pokeapi.co/api/v2/pokemon?limit=30")
+        const dados = await resposta.json()
 
-        // O loop 'for' clássico funciona perfeitamente com await para garantir a ordem
         for (let i = 0; i < dados.results.length; i++) {
-            // Usamos o ID real baseado na ordem (i + 1)
-            await selecionarPokemon(i + 1);
+            await selecionarPokemon(i + 1)
         }
     } catch (erro) {
-        console.error("Erro ao listar todos:", erro);
+        console.error("Erro ao listar todos:", erro)
     }
 })
